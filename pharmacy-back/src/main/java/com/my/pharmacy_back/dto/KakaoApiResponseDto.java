@@ -10,7 +10,6 @@ import java.util.List;
 @Getter
 @Setter
 @ToString
-
 public class KakaoApiResponseDto {
     @JsonProperty("documents")
     private List<DocumentDto> documentList;
