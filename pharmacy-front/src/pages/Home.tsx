@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { samplePharmacies } from '@/data/sampleData'
 import type { Pharmacy } from '@/types/pharmacy'
 function Home() {
-  // 카카오 주소검색으로 받은 결과 
+  // 카카오 주소검색으로 받은 결과
   const [address, setAddress] = useState('')
   const [pharmacies, setPharmacies] = useState<Pharmacy[]>([])
 
@@ -18,7 +18,7 @@ function Home() {
     const postcode = new kakao.Postcode({
       oncomplete: (data) => {
         setAddress(data.address)
-      }
+      },
     })
     postcode.open()
   }
@@ -33,7 +33,8 @@ function Home() {
           value={address}
           onClick={handleAddressClick}
           placeholder="클릭해서 주소를 검색하세요."
-          readOnly />
+          readOnly
+        />
         <Button onClick={handleSearch}>
           <Search />
           검색
@@ -42,8 +43,10 @@ function Home() {
 
       <div className="space-y-4">
         {pharmacies.map((pharmacy) => (
-          <PharmacyCard key={pharmacy.directionURL + pharmacy.placeName}
-            pharmacy={pharmacy} />
+          <PharmacyCard
+            key={pharmacy.directionURL + pharmacy.placeName}
+            pharmacy={pharmacy}
+          />
         ))}
       </div>
 
