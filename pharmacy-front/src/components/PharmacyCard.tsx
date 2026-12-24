@@ -28,13 +28,14 @@ function PharmacyCard({ pharmacy }: PharmacyCardProps) {
         </p>
 
         <div className="flex gap-2 pt-2">
-          <Button onClick={() =>
-            window.open(pharmacy.directionURL)}>
+          <Button onClick={() => window.open(pharmacy.directionURL)}>
             <Navigation />
             길안내
           </Button>
-          <Button variant="outline" onClick={() =>
-            window.open(pharmacy.loadViewURL)}>
+          <Button
+            variant="outline"
+            onClick={() => window.open(pharmacy.loadViewURL)}
+          >
             <Camera />
             로드뷰
           </Button>
